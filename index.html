@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="dark">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prasetyo Angga Permana — Web Engineer & UI/UX Designer</title>
+    <meta name="description" content="Portofolio Prasetyo Angga Permana — Mahasiswa S1 Informatika Unsoed, Web Engineering, Front-End Development, dan UI/UX Design.">
+    <meta name="author" content="Prasetyo Angga Permana">
+    <meta name="theme-color" content="#09090b">
+    <meta name="robots" content="index, follow">
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="id_ID">
+    <meta property="og:title" content="Prasetyo Angga Permana — Portofolio">
+    <meta property="og:description" content="Web Engineering · Front-End Development · UI/UX Design">
+    <meta property="og:image" content="assets/img/profile.jpeg">
+
+    <link rel="icon" type="image/png" href="assets/img/icon.png">
+    <link rel="apple-touch-icon" href="assets/img/icon.png">
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    <!-- Ambient Background -->
+    <div class="ambient-bg" aria-hidden="true">
+        <div class="ambient-orb ambient-orb--1"></div>
+        <div class="ambient-orb ambient-orb--2"></div>
+        <div class="ambient-grid"></div>
+    </div>
+
+    <!-- Top Scroll Progress Bar -->
+    <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+    <!-- Floating Navigation -->
+    <header class="navbar-wrap">
+        <nav class="navbar" id="navbar" aria-label="Navigasi utama">
+            <a href="#top" class="brand">
+                <img src="assets/img/profile.jpeg" alt="Prasetyo" class="brand__avatar">
+                <span class="brand__name">Prasetyo<span class="accent-dot">.</span></span>
+            </a>
+
+            <div class="nav-links" id="navLinks">
+                <a href="#about" class="nav-link active" data-section="about">Tentang</a>
+                <a href="#projects" class="nav-link" data-section="projects">Proyek</a>
+                <a href="#experience" class="nav-link" data-section="experience">Pengalaman</a>
+                <a href="#skills" class="nav-link" data-section="skills">Skills</a>
+                <a href="#awards" class="nav-link" data-section="awards">Sertifikat</a>
+                <a href="#contact" class="nav-link" data-section="contact">Kontak</a>
+            </div>
+
+            <div class="nav-actions">
+                <button class="cmd-trigger" id="cmdTrigger" aria-label="Buka command palette" title="Cari cepat (Ctrl+K)">
+                    <i class="bi bi-search"></i>
+                    <span class="cmd-trigger__text">Cari...</span>
+                    <kbd>Ctrl K</kbd>
+                </button>
+
+                <button class="icon-btn" id="themeToggle" aria-label="Ganti tema terang/gelap" title="Ganti tema">
+                    <i class="bi bi-sun-fill theme-icon-light"></i>
+                    <i class="bi bi-moon-stars-fill theme-icon-dark"></i>
+                </button>
+
+                <button class="icon-btn nav-toggle" id="navToggle" aria-label="Buka menu navigasi" aria-expanded="false">
+                    <i class="bi bi-list"></i>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <main id="top">
+        <!-- ================= HERO / BENTO ABOUT ================= -->
+        <section class="section hero-section" id="about">
+            <div class="container">
+                <div class="bento-hero">
+                    <!-- Main Intro Card -->
+                    <div class="bento-card bento-card--intro spotlight-card reveal">
+                        <div class="intro-meta">
+                            <span class="status-pill">
+                                <span class="status-dot"></span>
+                                <span id="statusText">Terbuka untuk Magang &amp; Freelance</span>
+                            </span>
+                            <span class="clock-pill" id="localClock" title="Waktu lokal Banyumas (WIB)">
+                                <i class="bi bi-clock"></i>
+                                <span>WIB</span>
+                            </span>
+                        </div>
+
+                        <h1 class="hero-title">
+                            Halo, saya <span class="serif-italic">Prasetyo</span><br>
+                            Angga Permana.
+                        </h1>
+
+                        <div class="hero-roles" id="heroRoles"></div>
+
+                        <p class="hero-bio" id="heroBio"></p>
+
+                        <div class="hero-cta">
+                            <a href="#projects" class="btn btn--primary">
+                                <i class="bi bi-grid-fill"></i>
+                                Lihat Proyek
+                            </a>
+                            <a href="assets/cv/CV-Prasetyo-Angga-Permana.pdf" target="_blank" rel="noopener" class="btn btn--secondary">
+                                <i class="bi bi-file-earmark-arrow-down"></i>
+                                Unduh CV
+                            </a>
+                            <button type="button" class="btn btn--ghost" id="copyEmailHero">
+                                <i class="bi bi-envelope"></i>
+                                Salin Email
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Portrait Card -->
+                    <div class="bento-card bento-card--portrait spotlight-card reveal">
+                        <div class="portrait-frame">
+                            <img src="assets/img/profile.jpeg" alt="Prasetyo Angga Permana" class="portrait-img">
+                            <div class="portrait-overlay">
+                                <span class="mono-tag">
+                                    <i class="bi bi-geo-alt-fill"></i>
+                                    Banyumas, ID
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Stats Bento -->
+                    <div class="bento-card bento-card--stats spotlight-card reveal">
+                        <div class="stats-grid" id="statsGrid"></div>
+                    </div>
+
+                    <!-- Education Bento -->
+                    <div class="bento-card bento-card--edu spotlight-card reveal">
+                        <div class="card-kicker">
+                            <i class="bi bi-mortarboard-fill"></i>
+                            Pendidikan
+                        </div>
+                        <div class="edu-list" id="educationList"></div>
+                    </div>
+
+                    <!-- Quick Socials Bento -->
+                    <div class="bento-card bento-card--socials spotlight-card reveal">
+                        <div class="card-kicker">
+                            <i class="bi bi-broadcast"></i>
+                            Terhubung
+                        </div>
+                        <div class="social-pills" id="heroSocials"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= TECH MARQUEE ================= -->
+        <div class="marquee-wrap" aria-hidden="true">
+            <div class="marquee-track" id="techMarquee"></div>
+        </div>
+
+        <!-- ================= PROJECTS ================= -->
+        <section class="section" id="projects">
+            <div class="container">
+                <div class="section-header reveal">
+                    <div>
+                        <span class="eyebrow">01 / Karya Pilihan</span>
+                        <h2 class="section-title">Featured <span class="serif-italic">Projects</span></h2>
+                    </div>
+                    <p class="section-desc">
+                        Kumpulan proyek web, UI/UX, dan aplikasi mobile yang pernah saya kerjakan selama kuliah, magang, maupun eksplorasi mandiri. Klik kartu untuk melihat detail.
+                    </p>
+                </div>
+
+                <div class="filter-bar reveal" id="projectFilters" role="tablist" aria-label="Filter proyek"></div>
+
+                <div class="projects-grid" id="projectsGrid"></div>
+            </div>
+        </section>
+
+        <!-- ================= EXPERIENCE ================= -->
+        <section class="section section--tinted" id="experience">
+            <div class="container">
+                <div class="section-header reveal">
+                    <div>
+                        <span class="eyebrow">02 / Rekam Jejak</span>
+                        <h2 class="section-title">Pengalaman &amp; <span class="serif-italic">Kontribusi</span></h2>
+                    </div>
+                    <p class="section-desc">
+                        Perjalanan profesional dan kampus melalui magang industri, organisasi himpunan, hingga kepanitiaan acara.
+                    </p>
+                </div>
+
+                <div class="exp-tabs reveal" role="tablist" aria-label="Kategori pengalaman">
+                    <button class="exp-tab active" data-tab="internships" role="tab" aria-selected="true">
+                        <i class="bi bi-briefcase"></i>
+                        Magang &amp; Kerja
+                        <span class="tab-count" id="countInternships">4</span>
+                    </button>
+                    <button class="exp-tab" data-tab="organizations" role="tab" aria-selected="false">
+                        <i class="bi bi-people"></i>
+                        Organisasi
+                        <span class="tab-count" id="countOrganizations">2</span>
+                    </button>
+                    <button class="exp-tab" data-tab="committees" role="tab" aria-selected="false">
+                        <i class="bi bi-award"></i>
+                        Kepanitiaan
+                        <span class="tab-count" id="countCommittees">7</span>
+                    </button>
+                </div>
+
+                <div class="exp-panel active" id="panel-internships"></div>
+                <div class="exp-panel" id="panel-organizations"></div>
+                <div class="exp-panel" id="panel-committees"></div>
+            </div>
+        </section>
+
+        <!-- ================= SKILLS ================= -->
+        <section class="section" id="skills">
+            <div class="container">
+                <div class="section-header reveal">
+                    <div>
+                        <span class="eyebrow">03 / Keahlian</span>
+                        <h2 class="section-title">Skills &amp; <span class="serif-italic">Toolkit</span></h2>
+                    </div>
+                    <p class="section-desc">
+                        Teknologi dan perangkat lunak yang rutin saya gunakan dari tahap riset desain hingga implementasi kode.
+                    </p>
+                </div>
+
+                <div class="skills-grid" id="skillsGrid"></div>
+            </div>
+        </section>
+
+        <!-- ================= CERTIFICATES / AWARDS ================= -->
+        <section class="section section--tinted" id="awards">
+            <div class="container">
+                <div class="section-header reveal">
+                    <div>
+                        <span class="eyebrow">04 / Pencapaian</span>
+                        <h2 class="section-title">Sertifikat &amp; <span class="serif-italic">Penghargaan</span></h2>
+                    </div>
+                    <p class="section-desc">
+                        Sertifikasi kompetensi, prestasi lomba, serta apresiasi kontribusi organisasi dan kepanitiaan.
+                    </p>
+                </div>
+
+                <div class="filter-bar reveal" id="awardFilters" role="tablist" aria-label="Filter sertifikat"></div>
+
+                <div class="awards-grid" id="awardsGrid"></div>
+            </div>
+        </section>
+
+        <!-- ================= CONTACT ================= -->
+        <section class="section" id="contact">
+            <div class="container">
+                <div class="contact-layout">
+                    <div class="contact-info reveal">
+                        <span class="eyebrow">05 / Kontak</span>
+                        <h2 class="section-title">Mari <span class="serif-italic">Berkolaborasi</span></h2>
+                        <p class="section-desc">
+                            Terbuka untuk peluang magang, proyek freelance web/UI-UX, maupun kolaborasi tim. Pilih kanal favoritmu atau kirim pesan cepat lewat form di samping.
+                        </p>
+
+                        <div class="contact-cards" id="contactCards"></div>
+                    </div>
+
+                    <div class="contact-composer bento-card spotlight-card reveal">
+                        <div class="card-kicker">
+                            <i class="bi bi-send-fill"></i>
+                            Pesan Cepat
+                        </div>
+                        <h3 class="composer-title">Kirim pesan langsung</h3>
+                        <p class="composer-sub">Isi singkat di bawah ini, lalu kirim otomatis lewat WhatsApp atau Email.</p>
+
+                        <form id="quickMessageForm" class="composer-form">
+                            <div class="form-group">
+                                <label for="msgName">Nama / Instansi</label>
+                                <input type="text" id="msgName" placeholder="Contoh: Budi dari PT Maju Jaya" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="msgTopic">Topik</label>
+                                <select id="msgTopic">
+                                    <option value="Peluang Magang">Peluang Magang</option>
+                                    <option value="Proyek Freelance">Proyek Freelance (Web / UI-UX)</option>
+                                    <option value="Kolaborasi Tim">Kolaborasi Tim / Lomba</option>
+                                    <option value="Lainnya">Diskusi Lainnya</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="msgBody">Pesan</label>
+                                <textarea id="msgBody" rows="4" placeholder="Halo Prasetyo, saya tertarik untuk mendiskusikan..." required></textarea>
+                            </div>
+
+                            <div class="composer-actions">
+                                <button type="button" class="btn btn--primary" id="sendViaWa">
+                                    <i class="bi bi-whatsapp"></i>
+                                    Kirim via WhatsApp
+                                </button>
+                                <button type="button" class="btn btn--secondary" id="sendViaEmail">
+                                    <i class="bi bi-envelope-fill"></i>
+                                    Kirim via Email
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container footer-inner">
+            <div class="footer-left">
+                <span class="brand__name">Prasetyo<span class="accent-dot">.</span></span>
+                <p>&copy; <span id="currentYear"></span> Prasetyo Angga Permana. Dirancang ulang untuk performa cepat &amp; siap deploy di Vercel.</p>
+            </div>
+            <div class="footer-right">
+                <button class="cmd-hint" id="footerCmdBtn">
+                    Tekan <kbd>Ctrl</kbd> + <kbd>K</kbd> untuk navigasi cepat
+                </button>
+                <button class="back-to-top" id="backToTop" aria-label="Kembali ke atas" title="Kembali ke atas">
+                    <i class="bi bi-arrow-up"></i>
+                </button>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ================= PROJECT DETAIL MODAL ================= -->
+    <div class="modal-backdrop" id="projectModal" aria-hidden="true" role="dialog" aria-modal="true">
+        <div class="modal-dialog modal-dialog--project">
+            <button class="modal-close" id="projectModalClose" aria-label="Tutup modal">
+                <i class="bi bi-x-lg"></i>
+            </button>
+            <div class="project-modal-media">
+                <img id="pmImage" src="" alt="">
+            </div>
+            <div class="project-modal-body">
+                <div class="pm-meta">
+                    <span class="mono-tag" id="pmCategory"></span>
+                    <span class="mono-tag" id="pmYear"></span>
+                    <span class="status-badge" id="pmStatus"></span>
+                </div>
+                <h3 id="pmTitle"></h3>
+                <p id="pmDesc"></p>
+                <div class="pm-tech" id="pmTech"></div>
+                <div class="pm-links" id="pmLinks"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= CERTIFICATE LIGHTBOX ================= -->
+    <div class="modal-backdrop" id="certModal" aria-hidden="true" role="dialog" aria-modal="true">
+        <div class="modal-dialog modal-dialog--cert">
+            <button class="modal-close" id="certModalClose" aria-label="Tutup sertifikat">
+                <i class="bi bi-x-lg"></i>
+            </button>
+            <button class="lightbox-nav lightbox-nav--prev" id="certPrev" aria-label="Sertifikat sebelumnya">
+                <i class="bi bi-chevron-left"></i>
+            </button>
+            <button class="lightbox-nav lightbox-nav--next" id="certNext" aria-label="Sertifikat berikutnya">
+                <i class="bi bi-chevron-right"></i>
+            </button>
+            <div class="cert-stage">
+                <img id="cmImage" src="" alt="Sertifikat" draggable="false">
+            </div>
+            <div class="cert-caption">
+                <div>
+                    <span class="mono-tag" id="cmMeta"></span>
+                    <h3 id="cmTitle"></h3>
+                    <p id="cmDesc"></p>
+                </div>
+                <span class="cert-counter" id="cmCounter">1 / 12</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= COMMAND PALETTE (CTRL+K) ================= -->
+    <div class="modal-backdrop" id="cmdModal" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Command Palette">
+        <div class="cmd-dialog">
+            <div class="cmd-input-wrap">
+                <i class="bi bi-search"></i>
+                <input type="text" id="cmdInput" placeholder="Ketik perintah, bagian halaman, atau nama proyek..." autocomplete="off">
+                <kbd>ESC</kbd>
+            </div>
+            <div class="cmd-list" id="cmdList"></div>
+            <div class="cmd-footer">
+                <span><kbd>↑</kbd><kbd>↓</kbd> Navigasi</span>
+                <span><kbd>Enter</kbd> Pilih</span>
+                <span><kbd>Esc</kbd> Tutup</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <!-- Scripts -->
+    <script src="js/data.js"></script>
+    <script src="js/app.js"></script>
+</body>
+
+</html>
