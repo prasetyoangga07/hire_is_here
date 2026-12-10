@@ -149,7 +149,7 @@
             })
             .join("");
 
-        $$("#projectFilters .filter-pill").forEach((btn) => {
+        $$("#projectFilters button.filter-pill").forEach((btn) => {
             btn.addEventListener("click", () => {
                 activeProjectFilter = btn.dataset.cat;
                 renderProjectFilters();
@@ -582,6 +582,7 @@
         { label: "Ganti Tema (Gelap / Terang)", group: "Aksi", icon: "bi-circle-half", action: toggleTheme },
         { label: "Salin Alamat Email", group: "Aksi", icon: "bi-clipboard", action: () => copyText(DATA.profile.email, "Email") },
         { label: "Unduh CV (PDF)", group: "Aksi", icon: "bi-file-earmark-arrow-down", action: () => window.open(DATA.profile.cvUrl, "_blank") },
+        { label: "Lihat Proyek Video (Google Drive)", group: "Aksi", icon: "bi-film", action: () => window.open(DATA.profile.videoPortfolioUrl, "_blank") },
         { label: "Chat WhatsApp", group: "Aksi", icon: "bi-whatsapp", action: () => window.open(`https://wa.me/${DATA.profile.whatsappNumber}`, "_blank") },
         { label: "Buka GitHub", group: "Aksi", icon: "bi-github", action: () => window.open(DATA.profile.socials.github, "_blank") },
         ...DATA.projects.map((p) => ({
