@@ -4,6 +4,7 @@
 
     const $ = (sel, root = document) => root.querySelector(sel);
     const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
+    const canHover = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
 
     /* ================= Toast ================= */
     let toastTimer;
@@ -761,7 +762,6 @@
     onScroll();
 
     /* ================= Cursor Spotlight on Cards (desktop hover only) ================= */
-    const canHover = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
     function bindSpotlights() {
         if (!canHover) return;
         $$(".spotlight-card").forEach((card) => {
@@ -799,20 +799,29 @@
         });
     }
 
-    const revealObserver = new IntersectionObserver(
-        (entries) => {
-            entries.forEach((entry) => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add("is-visible");
-                    if (entry.target.classList.contains("bento-card--stats")) {
-                        animateStats();
+    if ("IntersectionObserver" in window) {
+        const revealObserver = new IntersectionObserver(
+            (entries) => {
+                entries.forEach((entry) => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add("is-visible");
+                        if (entry.target.classList.contains("bento-card--stats")) {
+                            animateStats();
+                        }
+                        revealObserver.unobserve(entry.target);
                     }
-                    revealObserver.unobserve(entry.target);
-                }
-            });
-        },
-        { threshold: 0.12, rootMargin: "0px 0px -30px 0px" }
-    );
+                });
+            },
+            { threshold: 0.05, rootMargin: "0px 0px -10px 0px" }
+        );
 
-    $$(".reveal").forEach((el) => revealObserver.observe(el));
+        $$(".reveal").forEach((el) => revealObserver.observe(el));
+    } else {
+        $$(".reveal").forEach((el) => el.classList.add("is-visible"));
+        animateStats();
+    }
+
+    // Ensure hero cards above the fold are always visible immediately
+    $$(".hero-section .reveal").forEach((el) => el.classList.add("is-visible"));
+    animateStats();
 })();
