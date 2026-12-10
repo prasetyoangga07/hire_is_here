@@ -747,11 +747,23 @@
         });
     }
 
-    window.addEventListener("scroll", onScroll, { passive: true });
+    let scrollTicking = false;
+    function handleScroll() {
+        if (scrollTicking) return;
+        scrollTicking = true;
+        requestAnimationFrame(() => {
+            onScroll();
+            scrollTicking = false;
+        });
+    }
+
+    window.addEventListener("scroll", handleScroll, { passive: true });
     onScroll();
 
-    /* ================= Cursor Spotlight on Cards ================= */
+    /* ================= Cursor Spotlight on Cards (desktop hover only) ================= */
+    const canHover = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
     function bindSpotlights() {
+        if (!canHover) return;
         $$(".spotlight-card").forEach((card) => {
             if (card.dataset.spotlightBound) return;
             card.dataset.spotlightBound = "1";
