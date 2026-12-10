@@ -234,6 +234,7 @@ ul {
     font-weight: 500;
     color: var(--text-muted);
     border-radius: var(--radius-pill);
+    white-space: nowrap;
     transition: color 0.2s var(--ease), background-color 0.2s var(--ease);
 }
 
@@ -278,6 +279,7 @@ ul {
     display: flex;
     align-items: center;
     gap: 0.45rem;
+    flex-shrink: 0;
 }
 
 .cmd-trigger {
@@ -290,6 +292,8 @@ ul {
     border-radius: var(--radius-pill);
     color: var(--text-muted);
     font-size: 0.82rem;
+    white-space: nowrap;
+    flex-shrink: 0;
     cursor: pointer;
     transition: border-color 0.2s, color 0.2s, background-color 0.2s;
 }
@@ -307,6 +311,8 @@ kbd {
     background: var(--surface);
     border: 1px solid var(--border-strong);
     color: var(--text-muted);
+    white-space: nowrap;
+    flex-shrink: 0;
 }
 
 .icon-btn {
@@ -2024,6 +2030,15 @@ kbd {
 
 /* ================= Responsive ================= */
 @media (max-width: 1024px) {
+    .nav-link { padding: 0.38rem 0.65rem; font-size: 0.82rem; }
+    .cmd-trigger__text,
+    .cmd-trigger kbd { display: none; }
+    .cmd-trigger {
+        width: 36px;
+        height: 36px;
+        padding: 0;
+        justify-content: center;
+    }
     .bento-card--intro { grid-column: span 7; }
     .bento-card--portrait { grid-column: span 5; }
     .bento-card--edu { grid-column: span 12; }
